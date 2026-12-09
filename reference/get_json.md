@@ -24,7 +24,7 @@ A data frame.
 Get information stored on the web in .json format using a URL. The
 content is first pulled from the web as text with UTF-8 encoding. Then
 the text is passed to
-[`jsonlite::fromJSON()`](https://jeroen.r-universe.dev/jsonlite/reference/fromJSON.html).
+[`jsonlite::fromJSON()`](https://rdrr.io/pkg/jsonlite/man/fromJSON.html).
 This workflow ensures that the URL is not mistaken for a file name
 rather than web content.
 
