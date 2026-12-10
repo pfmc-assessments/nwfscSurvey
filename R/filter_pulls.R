@@ -109,10 +109,15 @@ filter_pull <- function(
     n <- length(not_finalized)
     if (verbose) {
       cli::cli_alert_info(
-        "There are {n} records that are not finalized and have been removed."
+        "There are {n} records that are not finalized."
       )
     }
     if (standard_filtering) {
+      if (verbose) {
+        cli::cli_alert_info(
+          "Only the finalized data are returned."
+        )
+      }
       data <- data |> dplyr::filter(data_status_name == "Finalized")
     }
   }
@@ -132,6 +137,11 @@ filter_pull <- function(
       )
     }
     if (standard_filtering) {
+      if (verbose) {
+        cli::cli_alert_info(
+          "The non-random samples have been removed."
+        )
+      }
       replace <- which(
         !data[["specimen_size_sampling_strategy_name"]] %in% c("random", NA)
       )
