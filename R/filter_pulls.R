@@ -112,7 +112,9 @@ filter_pull <- function(
         "There are {n} records that are not finalized and have been removed."
       )
     }
-    data <- data |> dplyr::filter(data_status_name == "Finalized")
+    if (standard_filtering) {
+      data <- data |> dplyr::filter(data_status_name == "Finalized")
+    }
   }
 
   # remove non-random samples
@@ -129,18 +131,20 @@ filter_pull <- function(
         random samples."
       )
     }
-    replace <- which(
-      !data[["specimen_size_sampling_strategy_name"]] %in% c("random", NA)
-    )
-    data[replace, "length_cm"] <- NA
-    replace <- which(
-      !data[["specimen_age_sampling_strategy_name"]] %in% c("random", NA)
-    )
-    data[replace, "age_years"] <- NA
-    replace <- which(
-      !data[["specimen_weight_sampling_strategy_name"]] %in% c("random", NA)
-    )
-    data[replace, "weight_kg"] <- NA
+    if (standard_filtering) {
+      replace <- which(
+        !data[["specimen_size_sampling_strategy_name"]] %in% c("random", NA)
+      )
+      data[replace, "length_cm"] <- NA
+      replace <- which(
+        !data[["specimen_age_sampling_strategy_name"]] %in% c("random", NA)
+      )
+      data[replace, "age_years"] <- NA
+      replace <- which(
+        !data[["specimen_weight_sampling_strategy_name"]] %in% c("random", NA)
+      )
+      data[replace, "weight_kg"] <- NA
+    }
   }
 
   return(data)
