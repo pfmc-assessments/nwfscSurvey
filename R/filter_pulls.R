@@ -124,12 +124,18 @@ filter_pull <- function(
 
   # remove non-random samples
   if ("age_years" %in% colnames(data)) {
-    n_length <- dim(data)[1] -
-      sum(data[["specimen_size_sampling_strategy_name"]] %in% c("random", NA))
-    n_age <- dim(data)[1] -
-      sum(data[["specimen_age_sampling_strategy_name"]] %in% c("random", NA))
-    n_weight <- dim(data)[1] -
-      sum(data[["specimen_weight_sampling_strategy_name"]] %in% c("random", NA))
+    n_length <- sum(
+      data[["specimen_size_sampling_strategy_name"]] == "opportunistic",
+      na.rm = TRUE
+    )
+    n_age <- sum(
+      data[["specimen_age_sampling_strategy_name"]] == "opportunistic",
+      na.rm = TRUE
+    )
+    n_weight <- sum(
+      data[["specimen_weight_sampling_strategy_name"]] == "opportunistic",
+      na.rm = TRUE
+    )
     if (verbose) {
       cli::cli_alert_info(
         "There are {n_length} length, {n_age} age, and {n_weight} weight records that are not
@@ -142,18 +148,24 @@ filter_pull <- function(
           "The non-random samples have been removed."
         )
       }
-      replace <- which(
-        !data[["specimen_size_sampling_strategy_name"]] %in% c("random", NA)
-      )
-      data[replace, "length_cm"] <- NA
-      replace <- which(
-        !data[["specimen_age_sampling_strategy_name"]] %in% c("random", NA)
-      )
-      data[replace, "age_years"] <- NA
-      replace <- which(
-        !data[["specimen_weight_sampling_strategy_name"]] %in% c("random", NA)
-      )
-      data[replace, "weight_kg"] <- NA
+      data <- data |>
+        dplyr::mutate(
+          length_cm = dplyr::if_else(
+            specimen_size_sampling_strategy_name == "opportunistic",
+            NA,
+            length_cm
+          ),
+          age_years = dplyr::if_else(
+            specimen_age_sampling_strategy_name == "opportunistic",
+            NA,
+            age_years
+          ),
+          weight_kg = dplyr::if_else(
+            specimen_weight_sampling_strategy_name == "opportunistic",
+            NA,
+            weight_kg
+          )
+        )
     }
   }
 
