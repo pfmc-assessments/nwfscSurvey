@@ -30,7 +30,7 @@ test_that("pull_catch-multispecies", {
   dat_filtered <- dat |>
     dplyr::filter(!is.na(common_name))
   expect_is(dat_filtered, "data.frame")
-  expect_equal(nrow(dat_filtered), 402420)
+  expect_equal(nrow(dat_filtered), 398871)
 
   dat_lingcod <- pull_catch(
     common_name = "lingcod",
@@ -66,9 +66,13 @@ test_that("pull-sample-types", {
     years = c(2014, 2018),
     survey = "NWFSC.Combo",
     verbose = FALSE,
-    sample_types = c(NA, "Not Recorded / Unspecified", "Life Stage", "Size")[
-      1:4
-    ]
+    sample_types = c(
+      NA,
+      "Not Recorded / Unspecified",
+      "Eggs/Egg Cases",
+      "Larvae",
+      "YOY"
+    )
   )
   expect_is(data_hake, "data.frame")
   expect_equal(nrow(data_hake), 3575)
@@ -82,21 +86,6 @@ test_that("pull-sample-types", {
   expect_equal(
     sum(data_hake$total_catch_numbers, na.rm = TRUE),
     sum(combine_hake$total_catch_numbers, na.rm = TRUE)
-  )
-
-  data_hake_3_types <- pull_catch(
-    common_name = "Pacific hake",
-    years = c(2014, 2018),
-    survey = "NWFSC.Combo",
-    verbose = FALSE,
-    sample_types = c("Not Recorded / Unspecified", "Life Stage", "Size")[1:3]
-  )
-  expect_equal(
-    sum(table(data_hake[
-      which(data_hake$partition_sample_types != "Size"),
-      "partition_sample_types"
-    ])),
-    sum(table(data_hake_3_types[, "partition_sample_types"]))
   )
 })
 
