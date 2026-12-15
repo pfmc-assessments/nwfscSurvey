@@ -62,10 +62,7 @@ filter_pull <- function(
     if (data_type == "tows") {
       n_positive <- dim(data)[1] - length(good_station)
     } else {
-      n_positive <- sum(
-        data[-good_station, "total_catch_numbers"] > 0,
-        na.rm = TRUE
-      )
+      n_positive <- nrow(data) - length(good_station)
     }
     if (any(c("net_height_m_der", "length_cm") %in% colnames(data))) {
       n <- dim(data)[1] - length(good_station)
