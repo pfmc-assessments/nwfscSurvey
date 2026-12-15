@@ -11,11 +11,11 @@ pull_catch(
   common_name = NULL,
   sci_name = NULL,
   survey = "NWFSC.Combo",
-  years = c(1970, 2050),
+  years = c(1980, 2050),
   dir = NULL,
-  convert = TRUE,
+  convert = lifecycle::deprecated(),
   verbose = TRUE,
-  sample_types = c("NA", NA, "Life Stage", "Size")[1:2],
+  sample_types = c(NA, "Not Recorded / Unspecified", "Life Stage", "Size")[1:2],
   standard_filtering = TRUE
 )
 ```
@@ -99,8 +99,7 @@ pull_catch(
 
 - convert:
 
-  TRUE/FALSE to convert column names to first letter uppercase which
-  aligns with the expected names in data processing functions.
+  Deprecated with nwfscSurvey 2.8.3.
 
 - verbose:
 

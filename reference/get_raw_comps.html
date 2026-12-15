@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">nwfscSurvey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.8.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.8.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,7 +42,7 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">get_raw_comps</span><span class="op">(</span></span>
 <span>  <span class="va">data</span>,</span>
 <span>  <span class="va">comp_bins</span>,</span>
-<span>  comp_column_name <span class="op">=</span> <span class="st">"Length_cm"</span>,</span>
+<span>  comp_column_name <span class="op">=</span> <span class="st">"length_cm"</span>,</span>
 <span>  input_n_method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"stewart_hamel"</span>, <span class="st">"tows"</span>, <span class="st">"total_samples"</span><span class="op">)</span>,</span>
 <span>  two_sex_comps <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  month <span class="op">=</span> <span class="st">"Enter Month"</span>,</span>
@@ -89,7 +89,7 @@ all fish [50- Inf) would be included in the 50 cm plus bin.</p></dd>
 is used to determine whether to format the composition data for length or age
 compositions by looking for either age (e.g., <code>age_years</code>, <code>Age</code>, <code>best_age</code>) or length
 (e.g., <code>Length</code>, <code>length</code>, <code>Length_cm</code>) in the comp_column_name. The default
-is <code>Length_cm</code>.</p></dd>
+is <code>length_cm</code>.</p></dd>
 
 
 <dt id="arg-input-n-method">input_n_method<a class="anchor" aria-label="anchor" href="#arg-input-n-method"></a></dt>
@@ -202,7 +202,7 @@ two-sex model or all length/ages for single-sex model.</p>
 <span class="r-in"><span><span class="va">age_comps</span> <span class="op">&lt;-</span> <span class="fu">get_raw_comps</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  data <span class="op">=</span> <span class="va">bio</span>,</span></span>
 <span class="r-in"><span>  comp_bins <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">20</span>,</span></span>
-<span class="r-in"><span>  comp_column_name <span class="op">=</span> <span class="st">"Age"</span></span></span>
+<span class="r-in"><span>  comp_column_name <span class="op">=</span> <span class="st">"age_years"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>

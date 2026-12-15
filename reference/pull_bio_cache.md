@@ -12,7 +12,7 @@ pull_bio_cache(
   survey = "NWFSC.Combo",
   years = c(1970, 2050),
   dir = NULL,
-  convert = TRUE,
+  convert = lifecycle::deprecated(),
   verbose = TRUE,
   standard_filtering = TRUE
 )
@@ -97,8 +97,7 @@ pull_bio_cache(
 
 - convert:
 
-  TRUE/FALSE to convert column names to first letter uppercase which
-  aligns with the expected names in data processing functions.
+  Deprecated with nwfscSurvey 2.8.3.
 
 - verbose:
 

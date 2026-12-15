@@ -41,9 +41,6 @@
 - [`SA3_v2021.1`](SA3_v2021.1.md) : A data set for determining strata
   areas (hectares)
 
-- [`SexRatio.fn()`](SexRatio.fn.md) : Assign sex to unsexed fish based
-  on fish with similar traits
-
 - [`StrataAreas.fn()`](StrataAreas.fn.md) : Calculate strata area
 
 - [`StrataFactors.fn()`](StrataFactors.fn.md) : Creates a vector of
@@ -70,6 +67,9 @@
 
 - [`combine_tows()`](combine_tows.md) : Combine data with multiple
   records for unique tows
+
+- [`convert_colnames()`](convert_colnames.md) : Utility function used to
+  convert column names
 
 - [`convert_to_hex_string()`](convert_to_hex_string.md) : Utility
   function used throughout the package
@@ -100,6 +100,8 @@
   weight-length relationship parameters
 
 - [`filter_pull()`](filter_pull.md) : Filter data pulls
+
+- [`firstup()`](firstup.md) : Capitalize first letter in a string
 
 - [`fit_vbgrowth()`](fit_vbgrowth.md) : Estimate von Bertanlaffy growth
   parameters from lengths and ages

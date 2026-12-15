@@ -58,5 +58,5 @@ Kelli Faye Johnson
 # Return a vector of agreed upon abbreviations for the
 # Triennial Survey and the West Coast Groundfish Bottom Trawl Survey.
 get_survey_names_abb(c("Triennial", "Combo"))
-#> [1] "Triennial Survey" "NWFSC WCGBTS"    
+#> [1] "triennial" "wcgbt"    
 ```

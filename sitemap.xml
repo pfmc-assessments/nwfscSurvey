@@ -19,7 +19,6 @@
 <url><loc>/reference/ReadInLengths.fn.html</loc></url>
 <url><loc>/reference/SA3.html</loc></url>
 <url><loc>/reference/SA3_v2021.1.html</loc></url>
-<url><loc>/reference/SexRatio.fn.html</loc></url>
 <url><loc>/reference/StrataAreas.fn.html</loc></url>
 <url><loc>/reference/StrataFactors.fn.html</loc></url>
 <url><loc>/reference/availablecells.html</loc></url>
@@ -30,6 +29,7 @@
 <url><loc>/reference/check_survey.html</loc></url>
 <url><loc>/reference/codify_sex.html</loc></url>
 <url><loc>/reference/combine_tows.html</loc></url>
+<url><loc>/reference/convert_colnames.html</loc></url>
 <url><loc>/reference/convert_to_hex_string.html</loc></url>
 <url><loc>/reference/createMatrix.html</loc></url>
 <url><loc>/reference/create_strata.html</loc></url>
@@ -41,6 +41,7 @@
 <url><loc>/reference/est_vbgrowth.html</loc></url>
 <url><loc>/reference/estimate_weight_length.html</loc></url>
 <url><loc>/reference/filter_pull.html</loc></url>
+<url><loc>/reference/firstup.html</loc></url>
 <url><loc>/reference/fit_vbgrowth.html</loc></url>
 <url><loc>/reference/format_hkl_bio_data.html</loc></url>
 <url><loc>/reference/format_hkl_catch_data.html</loc></url>

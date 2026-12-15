@@ -11,7 +11,7 @@ like sex, by x-axis bins."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">nwfscSurvey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.8.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.8.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -158,7 +158,7 @@ data that can be modified upon return.</p>
 <span class="r-in"><span><span class="fu">plot_proportion</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  data <span class="op">=</span> <span class="va">temp</span>,</span></span>
 <span class="r-in"><span>  column_factor <span class="op">=</span> <span class="va">new</span>,</span></span>
-<span class="r-in"><span>  column_bin <span class="op">=</span> <span class="va">Depth_m</span>,</span></span>
+<span class="r-in"><span>  column_bin <span class="op">=</span> <span class="va">depth_m</span>,</span></span>
 <span class="r-in"><span>  width <span class="op">=</span> <span class="fl">50</span>,</span></span>
 <span class="r-in"><span>  boundary <span class="op">=</span> <span class="fl">0</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
@@ -167,7 +167,7 @@ data that can be modified upon return.</p>
 <span class="r-in"><span><span class="fu">plot_proportion</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  data <span class="op">=</span> <span class="va">temp</span>,</span></span>
 <span class="r-in"><span>  column_factor <span class="op">=</span> <span class="va">new</span>,</span></span>
-<span class="r-in"><span>  column_bin <span class="op">=</span> <span class="va">Latitude_dd</span>,</span></span>
+<span class="r-in"><span>  column_bin <span class="op">=</span> <span class="va">latitude_dd</span>,</span></span>
 <span class="r-in"><span>  width <span class="op">=</span> <span class="fl">1</span>,</span></span>
 <span class="r-in"><span>  boundary <span class="op">=</span> <span class="fl">0</span></span></span>
 <span class="r-in"><span><span class="op">)</span> <span class="op">+</span></span></span>
@@ -178,18 +178,18 @@ data that can be modified upon return.</p>
 <span class="r-in"><span><span class="co"># Plot depth bins (25 m) by sex (F, M, U)</span></span></span>
 <span class="r-in"><span><span class="fu">plot_proportion</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  data <span class="op">=</span> <span class="va">bio_nwfsc_combo</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="fu"><a href="codify_sex.html">codify_sex</a></span><span class="op">(</span><span class="va">Sex</span><span class="op">)</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  column_factor <span class="op">=</span> <span class="va">Sex</span>,</span></span>
-<span class="r-in"><span>  column_bin <span class="op">=</span> <span class="va">Depth_m</span>,</span></span>
+<span class="r-in"><span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>sex <span class="op">=</span> <span class="fu"><a href="codify_sex.html">codify_sex</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  column_factor <span class="op">=</span> <span class="va">sex</span>,</span></span>
+<span class="r-in"><span>  column_bin <span class="op">=</span> <span class="va">depth_m</span>,</span></span>
 <span class="r-in"><span>  width <span class="op">=</span> <span class="fl">25</span>,</span></span>
 <span class="r-in"><span>  boundary <span class="op">=</span> <span class="fl">0</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># Change to equal sized bars</span></span></span>
 <span class="r-in"><span><span class="fu">plot_proportion</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  data <span class="op">=</span> <span class="va">bio_nwfsc_combo</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="fu"><a href="codify_sex.html">codify_sex</a></span><span class="op">(</span><span class="va">Sex</span><span class="op">)</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  column_factor <span class="op">=</span> <span class="va">Sex</span>,</span></span>
-<span class="r-in"><span>  column_bin <span class="op">=</span> <span class="va">Depth_m</span>,</span></span>
+<span class="r-in"><span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>sex <span class="op">=</span> <span class="fu"><a href="codify_sex.html">codify_sex</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  column_factor <span class="op">=</span> <span class="va">sex</span>,</span></span>
+<span class="r-in"><span>  column_bin <span class="op">=</span> <span class="va">depth_m</span>,</span></span>
 <span class="r-in"><span>  width <span class="op">=</span> <span class="fl">25</span>,</span></span>
 <span class="r-in"><span>  boundary <span class="op">=</span> <span class="fl">0</span>,</span></span>
 <span class="r-in"><span>  bar_width <span class="op">=</span> <span class="st">"equal"</span></span></span>

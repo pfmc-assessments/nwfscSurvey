@@ -42,34 +42,60 @@ ls("package:nwfscSurvey")
 
 ## Available Surveys
 
-There are a number of trawl survey data sets available, but they need to
-be requested using specific a string to the `survey` argument for data
-`pull_` functions. The required strings are:
+    #>       old_names               
+    #>  [1,] "Triennial"             
+    #>  [2,] "Triennial"             
+    #>  [3,] "AFSC.Slope"            
+    #>  [4,] "NWFSC.Slope"           
+    #>  [5,] "NWFSC.Combo"           
+    #>  [6,] "NWFSC.Shelf"           
+    #>  [7,] "NWFSC.Hypoxia"         
+    #>  [8,] "NWFSC.Santa.Barb.Basin"
+    #>  [9,] "NWFSC.Hook.Line"       
+    #> [10,] "NWFSC.Video"           
+    #> [11,] "Triennial.Canada"      
+    #>       new_names                                                          
+    #>  [1,] "AFSC/RACE Triennial Groundfish Shelf Survey"                      
+    #>  [2,] "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)"           
+    #>  [3,] "AFSC/RACE Slope Survey"                                           
+    #>  [4,] "West Coast Groundfish Bottom Trawl Slope Survey"                  
+    #>  [5,] "West Coast Groundfish Bottom Trawl Slope/Shelf Combination Survey"
+    #>  [6,] "West Coast Groundfish Bottom Trawl Shelf Survey"                  
+    #>  [7,] "West Coast Groundfish Bottom Trawl Hypoxia Study"                 
+    #>  [8,] "West Coast Groundfish Bottom Trawl Santa Barbara Basin Study"     
+    #>  [9,] "Hook and Line"                                                    
+    #> [10,] "West Coast Groundfish Bottom Trawl Video Study"                   
+    #> [11,] "AFSC/RACE Triennial Groundfish Shelf Survey: Canada"              
+    #>       alt_names         
+    #>  [1,] "triennial"       
+    #>  [2,] "triennial"       
+    #>  [3,] "afsc_slope"      
+    #>  [4,] "nwfsc_slope"     
+    #>  [5,] "wcgbt"           
+    #>  [6,] "nwfsc_shelf"     
+    #>  [7,] "nwfsc_hypoxia"   
+    #>  [8,] "nwfsc_sb_basin"  
+    #>  [9,] "nwfsc_hkl"       
+    #> [10,] "nwfsc_video"     
+    #> [11,] "triennial_canada"
 
-``` r
-
-surveys
-#>      string        full-survey-name                               
-#> [1,] "Triennial"   "Groundfish Triennial Shelf Survey"            
-#> [2,] "AFSC.Slope"  "AFSC/RACE Slope Survey"                       
-#> [3,] "NWFSC.Combo" "Groundfish Slope and Shelf Combination Survey"
-#> [4,] "NWFSC.Slope" "Groundfish Slope Survey"
-```
+There are a number of trawl survey data sets available. Data from each
+survey can be accessed using the original API name (old_name), the new
+API name (new_names), or via other lower case strings (alt_names).
 
 ## Species Names
 
 Data for specific species can be queried using either a common name
-(`common_name`) or a scientific name (`sci_name`). Lower case is
-required for querying via a common name, unless the common name includes
-a proper noun:
+(`common_name`) or a scientific name (`sci_name`). The common name can
+be all lower case or the first letter capitalized.
 
 ``` r
 
-catch <- pull_catch(common_name = "yelloweye rockfish")
+catch <- pull_catch(common_name = "dover sole")
 catch <- pull_catch(common_name = "Dover sole")
 
 bio <- pull_bio(common_name = "Pacific ocean perch")
-bio <- pull_bio(common_name = "lingcod")
+bio <- pull_bio(common_name = "pacific ocean perch")
 ```
 
 ## Examples
@@ -87,9 +113,9 @@ catch <- pull_catch(common_name = "sablefish")
 bio <- pull_bio(common_name = "sablefish")
 ```
 
-the default survey input for each of the `pull_` functions is
-`survey = "NWFSC.Combo"` and does not need to be specified if the goal
-is the query WCGBTS data.
+the default survey input for each of the `pull_` functions is to return
+data from the NWFSC West Coast Groundfish Bottom Trawl Survey (WCGBTS)
+and does not need to be specified if the goal is the query WCGBTS data.
 
 #### Define strata
 
@@ -211,7 +237,7 @@ age_comps <- get_expanded_comps(
   catch_data = catch,
   comp_bins = 1:40,
   strata = strata,
-  comp_column_name = "age",
+  comp_column_name = "age_years",
   output = "full_expansion_ss3_format",
   two_sex_comps = TRUE,
   input_n_method = "stewart_hamel"
@@ -246,7 +272,7 @@ that works for either length or age data.
 raw_age_comps <- get_raw_comps(
   data = bio,
   comp_bins = 1:40,
-  comp_column_name = "age",
+  comp_column_name = "age_years",
   two_sex_comps = TRUE
 )
 ```

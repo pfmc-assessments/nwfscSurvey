@@ -27,7 +27,7 @@ at that common management boundary near Cape Mendocino."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">nwfscSurvey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.8.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.8.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@ at that common management boundary near Cape Mendocino.</p>
 <dl><dt id="arg-strata-df">strata_df<a class="anchor" aria-label="anchor" href="#arg-strata-df"></a></dt>
 <dd><p>A data frame describing the strata names and boundaries.
 Boundaries are determined by latitude and bottom depth with
-Latitude_dd.1 and Latitude_dd.2 being the
+latitude_dd.1 and latitude_dd.2 being the
 low and high bound for north to south and
 Depth_m.1 and Depth_m.2 being the
 low and high bound for east to west.
@@ -114,10 +114,10 @@ the area (square km) for each strata.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">area_example</span> <span class="op">&lt;-</span> <span class="fu">get_strata_areas</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  name <span class="op">=</span> <span class="va">LETTERS</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">8</span><span class="op">]</span>,</span></span>
-<span class="r-in"><span>  Latitude_dd.2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">49</span>, <span class="fl">49</span>, <span class="fl">49</span>, <span class="fl">45</span>, <span class="fl">45</span>, <span class="fl">40.5</span>, <span class="fl">40.5</span>, <span class="fl">40.5</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  Latitude_dd.1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">45</span>, <span class="fl">45</span>, <span class="fl">40.5</span>, <span class="fl">40.5</span>, <span class="fl">40.5</span>, <span class="fl">34.5</span>, <span class="fl">34.5</span>, <span class="fl">34.5</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  Depth_m.1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">183</span>, <span class="fl">549</span>, <span class="fl">900</span>, <span class="fl">183</span>, <span class="fl">549</span>, <span class="fl">183</span>, <span class="fl">549</span>, <span class="fl">900</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  Depth_m.2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">549</span>, <span class="fl">900</span>, <span class="fl">1280</span>, <span class="fl">549</span>, <span class="fl">900</span>, <span class="fl">549</span>, <span class="fl">900</span>, <span class="fl">1280</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  latitude_dd.2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">49</span>, <span class="fl">49</span>, <span class="fl">49</span>, <span class="fl">45</span>, <span class="fl">45</span>, <span class="fl">40.5</span>, <span class="fl">40.5</span>, <span class="fl">40.5</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  latitude_dd.1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">45</span>, <span class="fl">45</span>, <span class="fl">40.5</span>, <span class="fl">40.5</span>, <span class="fl">40.5</span>, <span class="fl">34.5</span>, <span class="fl">34.5</span>, <span class="fl">34.5</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  depth_m.1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">183</span>, <span class="fl">549</span>, <span class="fl">900</span>, <span class="fl">183</span>, <span class="fl">549</span>, <span class="fl">183</span>, <span class="fl">549</span>, <span class="fl">900</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  depth_m.2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">549</span>, <span class="fl">900</span>, <span class="fl">1280</span>, <span class="fl">549</span>, <span class="fl">900</span>, <span class="fl">549</span>, <span class="fl">900</span>, <span class="fl">1280</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># setNames(round(area_example[["area"]], 0), area_example[["name"]])</span></span></span>
 <span class="r-in"><span><span class="co">#    A    B    C    D    E    F    G    H</span></span></span>

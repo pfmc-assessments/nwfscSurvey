@@ -8,7 +8,7 @@ This function plots length by latitude and depth
 plot_bio_patterns(
   data,
   dir = NULL,
-  col_name = "Length_cm",
+  col_name = "length_cm",
   plot = 1:3,
   width = 7,
   height = 7,
@@ -30,7 +30,7 @@ plot_bio_patterns(
 - col_name:
 
   Option to switch between plotting lengths or ages. Options are
-  "Length_cm", "Width_cm", or "Age".
+  "Length_cm" or "age_years".
 
 - plot:
 

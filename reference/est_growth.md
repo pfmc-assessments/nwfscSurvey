@@ -35,14 +35,10 @@ est_growth(
   TRUE/FALSE If set to TRUE the dat data frame is returned with added
   columns for the estimated Lhat_low, Lhat_pred, and Lhat_high.
 
-- Par:
-
-  Data frame of starting parameters for K, Linf, L0, CV0, and CV2 based
-  on the Stock Synthesis parameterization of von Bertanlaffy growth.
-
 - bySex:
 
-  Logical to indicate if plot by sex
+  Logical to indicate if plot by sex Stock Synthesis parameterization of
+  von Bertanlaffy growth.
 
 - estVB:
 

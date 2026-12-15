@@ -26,13 +26,13 @@ A data frame with six columns,
 
 - area,
 
-- Depth_m.1 (m; the shallow depth border),
+- depth_m.1 (m; the shallow depth border),
 
-- Depth_m.2 (m; the deep depth border),
+- depth_m.2 (m; the deep depth border),
 
-- Latitude_dd.1 (decimal degrees; southern border), and
+- latitude_dd.1 (decimal degrees; southern border), and
 
-- Latitude_dd.2 (decimal degrees; northern border).
+- latitude_dd.2 (decimal degrees; northern border).
 
 ## Details
 

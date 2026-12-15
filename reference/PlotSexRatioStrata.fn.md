@@ -10,7 +10,7 @@ PlotSexRatioStrata.fn(
   dat,
   strat.df,
   type = "length",
-  strat.vars = c("Depth_m", "Latitude_dd"),
+  strat.vars = c("depth_m", "latitude_dd"),
   circleSize = 0.05,
   dopng = lifecycle::deprecated(),
   verbose = TRUE,
@@ -44,7 +44,7 @@ PlotSexRatioStrata.fn(
 
   Variables in both data frame that are used to define the strata.
   Default is bottom depth (m) and latitudes (decimal degrees), i.e.,
-  `c("Depth_m", "Latitude_dd")`.
+  `c("depth_m", "latitude_dd")`.
 
 - circleSize:
 

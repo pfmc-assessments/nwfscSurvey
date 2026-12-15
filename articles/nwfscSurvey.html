@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">nwfscSurvey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.8.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.8.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -101,31 +101,60 @@ distributions across depth and latitude.</p></li>
 <div class="section level2">
 <h2 id="available-surveys">Available Surveys<a class="anchor" aria-label="anchor" href="#available-surveys"></a>
 </h2>
-<p>There are a number of trawl survey data sets available, but they need
-to be requested using specific a string to the <code>survey</code>
-argument for data <code>pull_</code> functions. The required strings
-are:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">surveys</span></span>
-<span><span class="co">#&gt;      string        full-survey-name                               </span></span>
-<span><span class="co">#&gt; [1,] "Triennial"   "Groundfish Triennial Shelf Survey"            </span></span>
-<span><span class="co">#&gt; [2,] "AFSC.Slope"  "AFSC/RACE Slope Survey"                       </span></span>
-<span><span class="co">#&gt; [3,] "NWFSC.Combo" "Groundfish Slope and Shelf Combination Survey"</span></span>
-<span><span class="co">#&gt; [4,] "NWFSC.Slope" "Groundfish Slope Survey"</span></span></code></pre></div>
+<pre><code><span><span class="co">#&gt;       old_names               </span></span>
+<span><span class="co">#&gt;  [1,] "Triennial"             </span></span>
+<span><span class="co">#&gt;  [2,] "Triennial"             </span></span>
+<span><span class="co">#&gt;  [3,] "AFSC.Slope"            </span></span>
+<span><span class="co">#&gt;  [4,] "NWFSC.Slope"           </span></span>
+<span><span class="co">#&gt;  [5,] "NWFSC.Combo"           </span></span>
+<span><span class="co">#&gt;  [6,] "NWFSC.Shelf"           </span></span>
+<span><span class="co">#&gt;  [7,] "NWFSC.Hypoxia"         </span></span>
+<span><span class="co">#&gt;  [8,] "NWFSC.Santa.Barb.Basin"</span></span>
+<span><span class="co">#&gt;  [9,] "NWFSC.Hook.Line"       </span></span>
+<span><span class="co">#&gt; [10,] "NWFSC.Video"           </span></span>
+<span><span class="co">#&gt; [11,] "Triennial.Canada"      </span></span>
+<span><span class="co">#&gt;       new_names                                                          </span></span>
+<span><span class="co">#&gt;  [1,] "AFSC/RACE Triennial Groundfish Shelf Survey"                      </span></span>
+<span><span class="co">#&gt;  [2,] "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)"           </span></span>
+<span><span class="co">#&gt;  [3,] "AFSC/RACE Slope Survey"                                           </span></span>
+<span><span class="co">#&gt;  [4,] "West Coast Groundfish Bottom Trawl Slope Survey"                  </span></span>
+<span><span class="co">#&gt;  [5,] "West Coast Groundfish Bottom Trawl Slope/Shelf Combination Survey"</span></span>
+<span><span class="co">#&gt;  [6,] "West Coast Groundfish Bottom Trawl Shelf Survey"                  </span></span>
+<span><span class="co">#&gt;  [7,] "West Coast Groundfish Bottom Trawl Hypoxia Study"                 </span></span>
+<span><span class="co">#&gt;  [8,] "West Coast Groundfish Bottom Trawl Santa Barbara Basin Study"     </span></span>
+<span><span class="co">#&gt;  [9,] "Hook and Line"                                                    </span></span>
+<span><span class="co">#&gt; [10,] "West Coast Groundfish Bottom Trawl Video Study"                   </span></span>
+<span><span class="co">#&gt; [11,] "AFSC/RACE Triennial Groundfish Shelf Survey: Canada"              </span></span>
+<span><span class="co">#&gt;       alt_names         </span></span>
+<span><span class="co">#&gt;  [1,] "triennial"       </span></span>
+<span><span class="co">#&gt;  [2,] "triennial"       </span></span>
+<span><span class="co">#&gt;  [3,] "afsc_slope"      </span></span>
+<span><span class="co">#&gt;  [4,] "nwfsc_slope"     </span></span>
+<span><span class="co">#&gt;  [5,] "wcgbt"           </span></span>
+<span><span class="co">#&gt;  [6,] "nwfsc_shelf"     </span></span>
+<span><span class="co">#&gt;  [7,] "nwfsc_hypoxia"   </span></span>
+<span><span class="co">#&gt;  [8,] "nwfsc_sb_basin"  </span></span>
+<span><span class="co">#&gt;  [9,] "nwfsc_hkl"       </span></span>
+<span><span class="co">#&gt; [10,] "nwfsc_video"     </span></span>
+<span><span class="co">#&gt; [11,] "triennial_canada"</span></span></code></pre>
+<p>There are a number of trawl survey data sets available. Data from
+each survey can be accessed using the original API name (old_name), the
+new API name (new_names), or via other lower case strings
+(alt_names).</p>
 </div>
 <div class="section level2">
 <h2 id="species-names">Species Names<a class="anchor" aria-label="anchor" href="#species-names"></a>
 </h2>
 <p>Data for specific species can be queried using either a common name
 (<code>common_name</code>) or a scientific name (<code>sci_name</code>).
-Lower case is required for querying via a common name, unless the common
-name includes a proper noun:</p>
+The common name can be all lower case or the first letter
+capitalized.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">catch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pull_catch.html">pull_catch</a></span><span class="op">(</span>common_name <span class="op">=</span> <span class="st">"yelloweye rockfish"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">catch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pull_catch.html">pull_catch</a></span><span class="op">(</span>common_name <span class="op">=</span> <span class="st">"dover sole"</span><span class="op">)</span></span>
 <span><span class="va">catch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pull_catch.html">pull_catch</a></span><span class="op">(</span>common_name <span class="op">=</span> <span class="st">"Dover sole"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">bio</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pull_bio.html">pull_bio</a></span><span class="op">(</span>common_name <span class="op">=</span> <span class="st">"Pacific ocean perch"</span><span class="op">)</span></span>
-<span><span class="va">bio</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pull_bio.html">pull_bio</a></span><span class="op">(</span>common_name <span class="op">=</span> <span class="st">"lingcod"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">bio</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pull_bio.html">pull_bio</a></span><span class="op">(</span>common_name <span class="op">=</span> <span class="st">"pacific ocean perch"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
@@ -142,8 +171,9 @@ name includes a proper noun:</p>
 <span></span>
 <span><span class="va">bio</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pull_bio.html">pull_bio</a></span><span class="op">(</span>common_name <span class="op">=</span> <span class="st">"sablefish"</span><span class="op">)</span></span></code></pre></div>
 <p>the default survey input for each of the <code>pull_</code> functions
-is <code>survey = "NWFSC.Combo"</code> and does not need to be specified
-if the goal is the query WCGBTS data.</p>
+is to return data from the NWFSC West Coast Groundfish Bottom Trawl
+Survey (WCGBTS) and does not need to be specified if the goal is the
+query WCGBTS data.</p>
 </div>
 <div class="section level4">
 <h4 id="define-strata">Define strata<a class="anchor" aria-label="anchor" href="#define-strata"></a>
@@ -244,7 +274,7 @@ to the number of samples in the data frame.</p>
 <span>  catch_data <span class="op">=</span> <span class="va">catch</span>,</span>
 <span>  comp_bins <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">40</span>,</span>
 <span>  strata <span class="op">=</span> <span class="va">strata</span>,</span>
-<span>  comp_column_name <span class="op">=</span> <span class="st">"age"</span>,</span>
+<span>  comp_column_name <span class="op">=</span> <span class="st">"age_years"</span>,</span>
 <span>  output <span class="op">=</span> <span class="st">"full_expansion_ss3_format"</span>,</span>
 <span>  two_sex_comps <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  input_n_method <span class="op">=</span> <span class="st">"stewart_hamel"</span></span>
@@ -271,7 +301,7 @@ that works for either length or age data.</p>
 <code class="sourceCode R"><span><span class="va">raw_age_comps</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_raw_comps.html">get_raw_comps</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">bio</span>,</span>
 <span>  comp_bins <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">40</span>,</span>
-<span>  comp_column_name <span class="op">=</span> <span class="st">"age"</span>,</span>
+<span>  comp_column_name <span class="op">=</span> <span class="st">"age_years"</span>,</span>
 <span>  two_sex_comps <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>This function returns a list of sexed and unsexed marginal age
