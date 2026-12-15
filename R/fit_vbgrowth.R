@@ -2,18 +2,19 @@
 #'
 #' @details
 #' Estimate von Bertanlaffy growth parameters from length and age data or
-#' predicted lengths given ages and input parameters.
+#' predicted lengths given ages and input parameters. This is the estimation
+#' function that is called by the [est_growth()] function.
 #'
-#' @param Par A list of von Bertanlaffy growth parameters in log space ordered
+#' @param par A list of von Bertanlaffy growth parameters in log space ordered
 #' as follows: K, Linf, L0, CV0, and CV1.
 #' Names will be assigned if they are not provided.
-#' @param Ages A vector of ages in years. Values of \code{NA} are accepted.
-#' @param Lengths A vector of Lengths in cm. Lengths can be \code{NULL} if
+#' @param age_years A vector of ages in years. Values of \code{NA} are accepted.
+#' @param length_cm A vector of lengths in cm. Lengths can be \code{NULL} if
 #' \code{ReturnType == "Pred"} because you are only predicting using ages, where
 #' the lengths are just needed for estimation purposes. If not \code{NULL},
 #' ensure that there is one length measurement for every age measurement.
 #' Values of \code{NA} are accepted.
-#' @param par_logspace TRUE/FALSE Indicates if the values in the \code{"Par"} are in
+#' @param par_logspace TRUE/FALSE Indicates if the values in the \code{"par"} are in
 #' logspace and need to be converted back to normal spaces.
 #' @param ReturnType A single character value with \code{"NLL"} being the default,
 #' which leads to the negative log-likelihood value being returned.
@@ -34,73 +35,46 @@
 #' from the predicted value depends on the \code{sdFactor}, allowing confidence
 #' intervals based on normal theory or other theories to be created.
 #'
-#' @examples
-#' \dontrun{
-#' bio_dat <- data.frame(
-#'   Age = rep(0:30, each = 20),
-#'   Length_cm = rnorm(n = 31 * 20, mean = 50, sd = 5)
-#' )
-#' pars_in <- lapply(FUN = log, X = list(
-#'   "K" = 0.13,
-#'   "Linf" = 55,
-#'   "L0" = 5,
-#'   "CV0" = 0.1,
-#'   "CV1" = 0.1
-#' ))
-#' solve <- optim(
-#'   fn = estgrowth.vb, par = unlist(pars_in), hessian = FALSE,
-#'   Ages = bio_dat[, "Age"],
-#'   Lengths = bio_dat[, "Length_cm"]
-#' )
-#' predictions <- estgrowth.vb(
-#'   Par = solve$par, ReturnType = "Pred",
-#'   sdFactor = 1,
-#'   Ages = bio_dat[, "Age"],
-#'   Lengths = bio_dat[, "Length_cm"]
-#' )
-#' plot(bio_dat$Age, predictions[, "Lhat_pred"],
-#'   xlab = "Age (years)", ylab = "Predicted length (cm)"
-#' )
-#' exp(solve$par)
-#' }
+#'
 fit_vbgrowth <- function(
-  Par,
-  Ages,
-  Lengths,
+  par,
+  age_years,
+  length_cm,
   par_logspace = TRUE,
   ReturnType = c("NLL", "Pred"),
   sdFactor = 1
 ) {
   #### Initialization
-  if (is.null(names(Par))) {
-    names(Par) <- c("K", "Linf", "L0", "CV0", "CV1")
+  if (is.null(names(par))) {
+    names(par) <- c("K", "Linf", "L0", "CV0", "CV1")
   }
-  if (!is.null(Lengths)) {
+  if (!is.null(length_cm)) {
     stopifnot(
-      "Ages & Lengths are not the same length" = length(Ages) == length(Lengths)
+      "age_years & length_cm are not the same length" = length(age_years) ==
+        length(length_cm)
     )
   }
   ReturnType <- match.arg(ReturnType, several.ok = FALSE)
   # Exponentiate parameters, which are provided in log space such that estimates are not
   # negative when using optim.
   if (par_logspace == TRUE) {
-    Par <- lapply(Par, exp)
+    par <- lapply(par, exp)
   }
 
   #### Parameters
   # Parameterized in terms of L0 instead of t0, where this parameterization was taken from
   # PacFIN.Utilities.
   # See Ogle and Isermann (2017) 10.1080/02755947.2017.1342725
-  lhat.L0 <- function(Par, Ages, variability = 0) {
-    Par[["Linf"]] -
-      (Par[["Linf"]] - Par[["L0"]]) * exp(-Ages * Par[["K"]]) +
+  lhat.L0 <- function(par, age_years, variability = 0) {
+    par[["Linf"]] -
+      (par[["Linf"]] - par[["L0"]]) * exp(-age_years * par[["K"]]) +
       variability
   }
-  if ("L0" %in% names(Par)) {
+  if ("L0" %in% names(par)) {
     lhat.here <- lhat.L0
-    Lhat <- lhat.here(Par, Ages)
-    CV <- Par[["CV0"]] +
-      (Par[["CV1"]] - Par[["CV0"]]) * (Lhat - Par[["L0"]]) / Par[["Linf"]]
+    Lhat <- lhat.here(par, age_years)
+    CV <- par[["CV0"]] +
+      (par[["CV1"]] - par[["CV0"]]) * (Lhat - par[["L0"]]) / par[["Linf"]]
     SD <- CV * Lhat
   }
   # todo: figure out CV of this parameterization and implement a switch if parameter t0
@@ -108,27 +82,29 @@ fit_vbgrowth <- function(
   # below
 
   # Parameterized in terms of t0
-  lhat.t0 <- function(Par, Ages, variability = 0) {
-    Par[["Linf"]] * (1 - exp(-Par[["K"]] * (Ages - Par[["t0"]]))) + variability
+  lhat.t0 <- function(par, age_years, variability = 0) {
+    par[["Linf"]] *
+      (1 - exp(-par[["K"]] * (age_years - par[["t0"]]))) +
+      variability
   }
-  if ("t0" %in% names(Par)) {
+  if ("t0" %in% names(par)) {
     cli::cli_abort(
       "t0 parameterization is not complete, please contact developers to estimate CV"
     )
     lhat.here <- lhat.t0
-    Lhat <- lhat.here(Par, Ages)
-    CV <- Par[["CV1"]]
+    Lhat <- lhat.here(par, age_years)
+    CV <- par[["CV1"]]
     SD <- abs(CV * Lhat)
   }
 
   #### Return
   if (ReturnType == "NLL") {
     Return <- -1 *
-      sum(dnorm(Lengths, mean = Lhat, sd = SD, log = TRUE), na.rm = TRUE)
+      sum(dnorm(length_cm, mean = Lhat, sd = SD, log = TRUE), na.rm = TRUE)
   }
   if (ReturnType == "Pred") {
-    Lhat_low <- lhat.here(Par, Ages, variability = (-sdFactor * SD))
-    Lhat_high <- lhat.here(Par, Ages, variability = (sdFactor * SD))
+    Lhat_low <- lhat.here(par, age_years, variability = (-sdFactor * SD))
+    Lhat_high <- lhat.here(par, age_years, variability = (sdFactor * SD))
     Return <- cbind(
       Lhat_low = Lhat_low,
       Lhat_pred = Lhat,

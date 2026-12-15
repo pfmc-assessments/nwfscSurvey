@@ -51,70 +51,123 @@ filter_pull <- function(
   }
 
   good_station <- which(
-    data$station_invalid %in% c(0, "standard_station", "good_station")
+    data$is_actual_station_currently_active == TRUE
   )
   if (
-    verbose &
-      unique(data$project) == "Groundfish Slope and Shelf Combination Survey"
+    any(
+      data$project ==
+        "West Coast Groundfish Bottom Trawl Slope/Shelf Combination Survey"
+    )
   ) {
-    n_positive <- sum(
-      data[-good_station, "total_catch_numbers"] > 0,
-      na.rm = TRUE
-    )
-    if (any(c("net_height_m_der", "length_cm") %in% colnames(data))) {
-      n <- dim(data)[1] - length(good_station)
-    }
-    cli::cli_alert_info(
-      "There are {n_positive} {data_type} from stations that are not standard survey stations that are retained in the data.
-      Prior to June 2026, data from these stations were removed when standard_filtering = TRUE.
-      These tows can be identified using the station_invalid column."
-    )
-  }
-  data$station_invalid[good_station] <- "standard_station"
-
-  # Non-NA entries are only present in older surveys (e.g., Triennial) so this fills
-  # in a default value for later surveys to keep then
-  col_to_use <- colnames(data) %in%
-    c(
-      "operation_dim$legacy_performance_code",
-      "Legacy_performance_code",
-      "legacy_performance_code"
-    )
-  na_legacy_code <- is.na(data[, col_to_use])
-  if (sum(na_legacy_code) > 0) {
-    data[na_legacy_code, col_to_use] <- -999
-  }
-  water_hauls <- which(data[, col_to_use] %in% c(8, "water_hauls"))
-  if (length(water_hauls) > 0) {
+    n_positive <- dim(data)[1] - length(good_station)
     if (verbose) {
-      n <- length(water_hauls)
       cli::cli_alert_info(
-        "There were {n} {data_type} that were determined to be water hauls (net not on the bottom)."
+        "There are {n_positive} {data_type} from stations that are no long active survey stations that are retained in the data.
+      Prior to June 2026, data from these stations were removed when standard_filtering = TRUE.
+      These tows can be identified using the is_actual_station_currently_active column."
       )
-    }
-    if (standard_filtering) {
-      data <- data[-water_hauls, ]
-    } else {
-      data[
-        water_hauls,
-        col_to_use
-      ] <- "water_hauls"
     }
   }
 
   # Remove tows outside of standard depths 55-1,280 m
-  col_to_use <- which(colnames(data) %in% c("depth_hi_prec_m", "depth_m"))
-  # data[, col_to_use] <- as.numeric(data[, col_to_use])
-  good_depth <- which(data[, col_to_use] >= 55 & data[, col_to_use] <= 1280)
-  if (length(good_depth) != dim(data)[1]) {
+  if (any(c("depth_m") %in% colnames(data))) {
+    if (sum(is.na(data[, "depth_m"])) == nrow(data)) {
+      if (verbose) {
+        cli::cli_alert_info(
+          "All depth_m values were NA. No records were removed but data should be investigated."
+        )
+      }
+    } else {
+      col_to_use <- which(colnames(data) %in% "depth_m")
+      good_depth <- which(data[, col_to_use] >= 55 & data[, col_to_use] <= 1280)
+      if (length(good_depth) != dim(data)[1]) {
+        if (verbose) {
+          n <- dim(data)[1] - length(good_depth)
+          cli::cli_alert_info(
+            "There were {n} {data_type} that are outside the standard depth range."
+          )
+        }
+        if (standard_filtering) {
+          data <- data[good_depth, ]
+        }
+      }
+    }
+  }
+
+  not_finalized <- which(data[["data_status_name"]] == "Under Review")
+  if (length(not_finalized) > 0) {
+    n <- length(not_finalized)
     if (verbose) {
-      n <- dim(data)[1] - length(good_depth)
       cli::cli_alert_info(
-        "There were {n} {data_type} that are outside the standard depth range."
+        "There are {n} records that are not finalized."
       )
     }
     if (standard_filtering) {
-      data <- data[good_depth, ]
+      if (verbose) {
+        cli::cli_alert_info(
+          "Only the finalized data are returned."
+        )
+      }
+      data <- data |> dplyr::filter(data_status_name == "Finalized")
+    }
+  }
+
+  # remove non-random samples
+  if ("age_years" %in% colnames(data)) {
+    n_length <- sum(
+      data[["specimen_size_sampling_strategy_name"]] == "opportunistic",
+      na.rm = TRUE
+    )
+    n_age <- sum(
+      data[["specimen_age_sampling_strategy_name"]] == "opportunistic",
+      na.rm = TRUE
+    )
+    n_weight <- sum(
+      data[["specimen_weight_sampling_strategy_name"]] == "opportunistic",
+      na.rm = TRUE
+    )
+    if (verbose) {
+      cli::cli_alert_info(
+        "There are {n_length} length, {n_age} age, and {n_weight} weight records that are not
+        random samples."
+      )
+    }
+    if (standard_filtering) {
+      if (verbose) {
+        cli::cli_alert_info(
+          "The non-random samples have been removed."
+        )
+      }
+      if (n_length > 0) {
+        data <- data |>
+          dplyr::mutate(
+            length_cm = dplyr::if_else(
+              specimen_size_sampling_strategy_name == "opportunistic",
+              NA,
+              length_cm
+            )
+          )
+      }
+      if (n_weight > 0) {
+        data <- data |>
+          dplyr::mutate(
+            weight_kg = dplyr::if_else(
+              specimen_weight_sampling_strategy_name == "opportunistic",
+              NA,
+              weight_kg
+            )
+          )
+      }
+      if (n_age > 0) {
+        data <- data |>
+          dplyr::mutate(
+            age_years = dplyr::if_else(
+              specimen_age_sampling_strategy_name == "opportunistic",
+              NA,
+              age_years
+            )
+          )
+      }
     }
   }
 

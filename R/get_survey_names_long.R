@@ -10,43 +10,55 @@ get_survey_names_long <- function() {
   # AFSC.slope - not yet in warehouse - Conducted between 1988 - 2001, full sampling in the 1997, 1999, 2000, and 2001 years
   # NWFSC.Combo - Groundfish Slope and Shelf Combination Survey - Conducted starting in 2003 - present
   # NWFSC.Shelf - Groundfish Shelf Survey - Only conducted in 2001 (not used in West Coast groundfish assessments)
-  matrix(
+  a <- matrix(
     data = c(
       "Triennial",
-      "Groundfish Triennial Shelf Survey",
-      "Triennial Survey",
+      "AFSC/RACE Triennial Groundfish Shelf Survey",
+      "triennial",
+
+      "Triennial",
+      "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
+      "triennial",
+
       "AFSC.Slope",
       "AFSC/RACE Slope Survey",
-      "AFSC Slope Survey",
-      "NWFSC.Combo",
-      "Groundfish Slope and Shelf Combination Survey",
-      "NWFSC WCGBTS",
+      "afsc_slope",
+
       "NWFSC.Slope",
-      "Groundfish Slope Survey",
-      "NWFSC Slope Survey",
+      "West Coast Groundfish Bottom Trawl Slope Survey",
+      "nwfsc_slope",
+
+      "NWFSC.Combo",
+      "West Coast Groundfish Bottom Trawl Slope/Shelf Combination Survey",
+      "wcgbt",
+
       "NWFSC.Shelf",
-      "Groundfish Shelf Survey",
-      "NWFSC Shelf Survey",
+      "West Coast Groundfish Bottom Trawl Shelf Survey",
+      "nwfsc_shelf",
+
       "NWFSC.Hypoxia",
-      "Hypoxia Study",
-      "",
+      "West Coast Groundfish Bottom Trawl Hypoxia Study",
+      "nwfsc_hypoxia",
+
       "NWFSC.Santa.Barb.Basin",
-      "Santa Barbara Basin Study",
-      "",
-      "NWFSC.Shelf.Rockfish",
-      "Shelf Rockfish [2004-2015]",
-      "",
+      "West Coast Groundfish Bottom Trawl Santa Barbara Basin Study",
+      "nwfsc_sb_basin",
+
       "NWFSC.Hook.Line",
       "Hook and Line",
-      "NWFSC Hook and Line Survey",
+      "nwfsc_hkl",
+
       "NWFSC.Video",
-      "Video Study",
-      "",
+      "West Coast Groundfish Bottom Trawl Video Study",
+      "nwfsc_video",
+
       "Triennial.Canada",
-      "Triennial Shelf Groundfish Survey: Canada",
-      ""
+      "AFSC/RACE Triennial Groundfish Shelf Survey: Canada",
+      "triennial_canada"
     ),
     ncol = 3,
     byrow = TRUE
   )
+  colnames(a) <- c("old_names", "new_names", "alt_names")
+  return(a)
 }

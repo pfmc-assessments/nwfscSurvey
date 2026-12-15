@@ -57,17 +57,18 @@ PlotVarLengthAtAge.fn <- function(
     sum((lengths - VB.fn(age, Linf = x[1], k = x[2], t0 = x[3]))^2)
   }
 
-  dat <- dat[!is.na(dat$Length_cm), ]
+  colnames(dat) <- tolower(colnames(dat))
+  dat <- dat[!is.na(dat$length_cm), ]
 
-  dat <- dat[!is.na(dat$Age), ]
-  dat <- dat[dat$Sex %in% c("F", "M"), ]
+  dat <- dat[!is.na(dat$age_years), ]
+  dat <- dat[dat$sex %in% c("F", "M"), ]
 
-  datL <- dat[!is.na(dat$Age), ]
+  datL <- dat[!is.na(dat$sge_years), ]
   if (is.null(bins)) {
-    datL$Age_2 <- datL$Age
+    datL$age_2 <- datL$age_years
   }
   if (!is.null(bins)) {
-    datL$Age_2 <- findInterval(datL$Age, bins)
+    datL$age_2 <- findInterval(datL$age_years, bins)
   }
 
   if (!bySex) {
@@ -76,8 +77,8 @@ PlotVarLengthAtAge.fn <- function(
   }
 
   if (bySex) {
-    datLf <- datL[datL$Sex == "F", ]
-    datLm <- datL[datL$Sex == "M", ]
+    datLf <- datL[datL$sex == "F", ]
+    datLm <- datL[datL$sex == "M", ]
     datL <- list(female = datLf, male = datLm)
     nn <- 2
   }
@@ -86,7 +87,7 @@ PlotVarLengthAtAge.fn <- function(
   check_dir(dir = plotdir)
   main_ <- ifelse(is.null(main), "", paste0(main, "_"))
   if (!is.null(dir)) {
-    png(
+    grDevices::png(
       filename = file.path(
         plotdir,
         paste0(main_, "VarLengthAtAge.png")
@@ -96,10 +97,10 @@ PlotVarLengthAtAge.fn <- function(
       units = "in",
       res = 300
     )
-    on.exit(dev.off(), add = TRUE)
+    on.exit(grDevices::dev.off(), add = TRUE)
   }
 
-  par(mfcol = c(2, nn), mar = c(5, 5, 5, 5))
+  graphics::par(mfcol = c(2, nn), mar = c(5, 5, 5, 5))
 
   out <- vector(mode = "list", length = nn)
   names(out) <- names(datL)
@@ -108,18 +109,18 @@ PlotVarLengthAtAge.fn <- function(
       xpar <- optim(
         parStart,
         VBopt.fn,
-        age = datL[[i]]$Age,
-        lengths = datL[[i]]$Length_cm
+        age = datL[[i]]$age_years,
+        lengths = datL[[i]]$length_cm
       )$par
       cat("Estimated VB parameters for", names(datL)[i], xpar, "\n")
     }
     if (!estVB) {
       xpar <- parStart
     }
-    predL <- VB.fn(1:max(datL[[i]]$Age), xpar[1], xpar[2], xpar[3])
-    names(predL) <- as.character(1:max(datL[[i]]$Age))
+    predL <- VB.fn(1:max(datL[[i]]$age_years), xpar[1], xpar[2], xpar[3])
+    names(predL) <- as.character(1:max(datL[[i]]$age_years))
 
-    x <- split(datL[[i]]$Length_cm, datL[[i]]$Age_2)
+    x <- split(datL[[i]]$length_cm, datL[[i]]$age_2)
     xsd <- unlist(lapply(x, sd))
     xcv <- xsd / predL[names(xsd)]
     if (is.null(bins)) {
@@ -153,9 +154,15 @@ PlotVarLengthAtAge.fn <- function(
       lty = 2,
       ...
     )
-    axis(4)
-    mtext("CV", side = 4, line = 2.6)
-    legend(x = legX, y = legY, c("SD", "CV"), pch = c(16, 3), lty = c(1, 2))
+    graphics::axis(4)
+    graphics::mtext("CV", side = 4, line = 2.6)
+    graphics::legend(
+      x = legX,
+      y = legY,
+      c("SD", "CV"),
+      pch = c(16, 3),
+      lty = c(1, 2)
+    )
 
     plot(
       VB.fn(ages, xpar[1], xpar[2], xpar[3]),
@@ -168,7 +175,7 @@ PlotVarLengthAtAge.fn <- function(
       main = names(datL)[i],
       ...
     )
-    par(new = T)
+    graphics::par(new = T)
     plot(
       VB.fn(ages, xpar[1], xpar[2], xpar[3]),
       xcv,
@@ -180,9 +187,15 @@ PlotVarLengthAtAge.fn <- function(
       lty = 2,
       ...
     )
-    axis(4)
-    mtext("CV", side = 4, line = 2.6)
-    legend(x = legX, y = legY, c("SD", "CV"), pch = c(16, 3), lty = c(1, 2))
+    graphics::axis(4)
+    graphics::mtext("CV", side = 4, line = 2.6)
+    graphics::legend(
+      x = legX,
+      y = legY,
+      c("SD", "CV"),
+      pch = c(16, 3),
+      lty = c(1, 2)
+    )
   }
 
   return(out)

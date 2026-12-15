@@ -5,28 +5,28 @@
 \title{Estimate von Bertanlaffy growth parameters from lengths and ages}
 \usage{
 fit_vbgrowth(
-  Par,
-  Ages,
-  Lengths,
+  par,
+  age_years,
+  length_cm,
   par_logspace = TRUE,
   ReturnType = c("NLL", "Pred"),
   sdFactor = 1
 )
 }
 \arguments{
-\item{Par}{A list of von Bertanlaffy growth parameters in log space ordered
+\item{par}{A list of von Bertanlaffy growth parameters in log space ordered
 as follows: K, Linf, L0, CV0, and CV1.
 Names will be assigned if they are not provided.}
 
-\item{Ages}{A vector of ages in years. Values of \code{NA} are accepted.}
+\item{age_years}{A vector of ages in years. Values of \code{NA} are accepted.}
 
-\item{Lengths}{A vector of Lengths in cm. Lengths can be \code{NULL} if
+\item{length_cm}{A vector of lengths in cm. Lengths can be \code{NULL} if
 \code{ReturnType == "Pred"} because you are only predicting using ages, where
 the lengths are just needed for estimation purposes. If not \code{NULL},
 ensure that there is one length measurement for every age measurement.
 Values of \code{NA} are accepted.}
 
-\item{par_logspace}{TRUE/FALSE Indicates if the values in the \code{"Par"} are in
+\item{par_logspace}{TRUE/FALSE Indicates if the values in the \code{"par"} are in
 logspace and need to be converted back to normal spaces.}
 
 \item{ReturnType}{A single character value with \code{"NLL"} being the default,
@@ -51,37 +51,8 @@ Estimate von Bertanlaffy growth parameters from lengths and ages
 }
 \details{
 Estimate von Bertanlaffy growth parameters from length and age data or
-predicted lengths given ages and input parameters.
-}
-\examples{
-\dontrun{
-bio_dat <- data.frame(
-  Age = rep(0:30, each = 20),
-  Length_cm = rnorm(n = 31 * 20, mean = 50, sd = 5)
-)
-pars_in <- lapply(FUN = log, X = list(
-  "K" = 0.13,
-  "Linf" = 55,
-  "L0" = 5,
-  "CV0" = 0.1,
-  "CV1" = 0.1
-))
-solve <- optim(
-  fn = estgrowth.vb, par = unlist(pars_in), hessian = FALSE,
-  Ages = bio_dat[, "Age"],
-  Lengths = bio_dat[, "Length_cm"]
-)
-predictions <- estgrowth.vb(
-  Par = solve$par, ReturnType = "Pred",
-  sdFactor = 1,
-  Ages = bio_dat[, "Age"],
-  Lengths = bio_dat[, "Length_cm"]
-)
-plot(bio_dat$Age, predictions[, "Lhat_pred"],
-  xlab = "Age (years)", ylab = "Predicted length (cm)"
-)
-exp(solve$par)
-}
+predicted lengths given ages and input parameters. This is the estimation
+function that is called by the \code{\link[=est_growth]{est_growth()}} function.
 }
 \seealso{
 Other biology function:
