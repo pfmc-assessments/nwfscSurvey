@@ -23,10 +23,10 @@ check_survey <- function(survey) {
   project_long <- NULL
   survey_exact <- paste0("^", survey, "$")
   for (i in 1:length(survey)) {
-    find <- c(
-      grep(survey_exact[i], survey_options[, "old_names"]),
-      grep(survey_exact[i], survey_options[, "new_names"]),
-      grep(survey_exact[i], survey_options[, "alt_names"])
+    find <- which(
+      survey_options[, "old_names"] == survey[i] |
+        survey_options[, "new_names"] == survey[i] |
+        survey_options[, "alt_names"] == survey[i]
     )
     tmp <- survey_options[find, "new_names"]
     project_long <- c(project_long, tmp)
