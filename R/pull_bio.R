@@ -218,6 +218,8 @@ pull_bio <- function(
   if (
     survey %in%
       c(
+        "triennial",
+        "afsc_slope",
         "Triennial",
         "AFSC.Slope",
         "AFSC/RACE Triennial Groundfish Shelf Survey",
