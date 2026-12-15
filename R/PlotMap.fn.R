@@ -65,7 +65,7 @@ PlotMap.fn <- function(
     )
   )
 
-  colnames(data) <- tolower(colnames(data))
+  colnames(dat) <- tolower(colnames(dat))
   ind <- dat$cpue_kg_km2 > 0
   pos.cat <- dat[ind, ]
   neg <- dat[dat[, "cpue_kg_km2"] == 0, ]
