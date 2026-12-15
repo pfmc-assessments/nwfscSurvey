@@ -123,7 +123,13 @@ pull_catch <- function(
   dir = NULL,
   convert = lifecycle::deprecated(),
   verbose = TRUE,
-  sample_types = c(NA, "Not Recorded / Unspecified", "Life Stage", "Size")[1:2],
+  sample_types = c(
+    NA,
+    "Not Recorded / Unspecified",
+    "Eggs/Egg Cases",
+    "Larvae",
+    "YOY"
+  )[1:2],
   standard_filtering = TRUE
 ) {
   if (lifecycle::is_present(convert)) {
@@ -254,6 +260,23 @@ pull_catch <- function(
     ]
   }
 
+  if (standard_filtering) {
+    bad_sample_types <- which(
+      !positive_tows_filtered[,
+        "partition_sample_types"
+      ] %in%
+        sample_types
+    )
+    if (length(bad_sample_types) > 0) {
+      if (verbose) {
+        cli::cli_alert_info(
+          "There were {length(bad_sample_types)} positive tows where the sample type was not requested (e.g., Life Stage, Size)."
+        )
+      }
+      positive_tows_filtered <- positive_tows_filtered[-bad_sample_types, ]
+    }
+  }
+
   # Pull all tow data including tows where the species was not observed
   vars_long <- c(
     "data_status_name",
@@ -346,21 +369,6 @@ pull_catch <- function(
     standard_filtering = standard_filtering,
     verbose = verbose
   )
-
-  bad_sample_types <- which(
-    !positive_tows_filtered[,
-      "partition_sample_types"
-    ] %in%
-      sample_types
-  )
-  if (length(bad_sample_types) > 0) {
-    if (verbose) {
-      cli::cli_alert_info(
-        "There were {length(bad_sample_types)} positive tows where the sample type was not requested (e.g., Life Stage, Size)."
-      )
-    }
-    positive_tows_filtered <- positive_tows_filtered[-bad_sample_types, ]
-  }
 
   no_area <- which(is.na(catch$area_swept_ha_der))
   if (length(no_area) > 0) {

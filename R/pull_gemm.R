@@ -68,7 +68,7 @@ pull_gemm <- function(
 
   # Check the years if provided
   if (!is.null(years)) {
-    yr <- years[1]:years[2]
+    yr <- if (length(years) == 2) years[1]:years[2] else years
     if (sum(yr %in% gemm$year) == 0) {
       cli::cli_abort(
         "The input years were not found in the available gemm years: {years}."
