@@ -139,7 +139,7 @@ pull_catch <- function(
     )
   }
 
-  if (is.na(years[2])) {
+  if (length(years) > 1 && is.na(years[2])) {
     years[2] <- as.numeric(format(Sys.Date(), "%Y")) - 1
   }
   if (
