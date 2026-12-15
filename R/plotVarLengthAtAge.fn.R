@@ -63,7 +63,7 @@ PlotVarLengthAtAge.fn <- function(
   dat <- dat[!is.na(dat$age_years), ]
   dat <- dat[dat$sex %in% c("F", "M"), ]
 
-  datL <- dat[!is.na(dat$sge_year), ]
+  datL <- dat[!is.na(dat$sge_years), ]
   if (is.null(bins)) {
     datL$age_2 <- datL$age_years
   }
