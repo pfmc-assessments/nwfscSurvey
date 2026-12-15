@@ -59,14 +59,7 @@ filter_pull <- function(
         "West Coast Groundfish Bottom Trawl Slope/Shelf Combination Survey"
     )
   ) {
-    if (data_type == "tows") {
-      n_positive <- dim(data)[1] - length(good_station)
-    } else {
-      n_positive <- nrow(data) - length(good_station)
-    }
-    if (any(c("net_height_m_der", "length_cm") %in% colnames(data))) {
-      n <- dim(data)[1] - length(good_station)
-    }
+    n_positive <- dim(data)[1] - length(good_station)
     if (verbose) {
       cli::cli_alert_info(
         "There are {n_positive} {data_type} from stations that are no long active survey stations that are retained in the data.
@@ -145,24 +138,36 @@ filter_pull <- function(
           "The non-random samples have been removed."
         )
       }
-      data <- data |>
-        dplyr::mutate(
-          length_cm = dplyr::if_else(
-            specimen_size_sampling_strategy_name == "opportunistic",
-            NA,
-            length_cm
-          ),
-          age_years = dplyr::if_else(
-            specimen_age_sampling_strategy_name == "opportunistic",
-            NA,
-            age_years
-          ),
-          weight_kg = dplyr::if_else(
-            specimen_weight_sampling_strategy_name == "opportunistic",
-            NA,
-            weight_kg
+      if (n_length > 0) {
+        data <- data |>
+          dplyr::mutate(
+            length_cm = dplyr::if_else(
+              specimen_size_sampling_strategy_name == "opportunistic",
+              NA,
+              length_cm
+            )
           )
-        )
+      }
+      if (n_weight > 0) {
+        data <- data |>
+          dplyr::mutate(
+            weight_kg = dplyr::if_else(
+              specimen_weight_sampling_strategy_name == "opportunistic",
+              NA,
+              weight_kg
+            )
+          )
+      }
+      if (n_age > 0) {
+        data <- data |>
+          dplyr::mutate(
+            age_years = dplyr::if_else(
+              specimen_age_sampling_strategy_name == "opportunistic",
+              NA,
+              age_years
+            )
+          )
+      }
     }
   }
 
