@@ -15,7 +15,8 @@ pull_catch(
   dir = NULL,
   convert = lifecycle::deprecated(),
   verbose = TRUE,
-  sample_types = c(NA, "Not Recorded / Unspecified", "Life Stage", "Size")[1:2],
+  sample_types = c(NA, "Not Recorded / Unspecified", "Eggs/Egg Cases", "Larvae",
+    "YOY")[1:2],
   standard_filtering = TRUE
 )
 ```
