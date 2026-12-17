@@ -213,7 +213,7 @@ pull_bio <- function(
     )
     bio_pull_filtered$trawl_id <- as.character(bio_pull_filtered$trawl_id)
   }
-  bio <- bio_pull_filtered
+  bio <- as.data.frame(bio_pull_filtered)
 
   if (
     survey %in%
@@ -238,6 +238,7 @@ pull_bio <- function(
     len_pull_convert <- convert_colnames(
       x = len_pull
     )
+    len_pull_convert <- as.data.frame(len_pull_convert)
     if (is.null(dim(len_pull_convert))) {
       cli::cli_abort(
         "len_pull: No data returned by the warehouse for the filters given.

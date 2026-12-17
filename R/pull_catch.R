@@ -450,6 +450,7 @@ pull_catch <- function(
     }
   }
 
+  catch <- as.data.frame(catch)
   save_rdata(
     x = catch,
     dir = dir,

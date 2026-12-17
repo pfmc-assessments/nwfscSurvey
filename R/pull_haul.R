@@ -115,7 +115,7 @@ pull_haul <- function(
   #    "actual_station_design_dim$reason_station_invalid"
   #] <- "reason_station_invalid"
   haul_data_filtered$trawl_id <- as.character(haul_data_filtered$trawl_id)
-
+  haul_data_filtered <- as.data.frame(haul_data_filtered)
   save_rdata(
     x = haul_data_filtered,
     dir = dir,
