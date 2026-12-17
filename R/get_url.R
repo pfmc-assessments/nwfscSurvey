@@ -1,4 +1,4 @@
-#' Function to create url to pull data from the data warehouse
+#' Function to create URL to pull Parquet data from the data warehouse
 #'
 #'
 #' @inheritParams pull_catch
@@ -48,7 +48,7 @@ get_url <- function(data_table, project_long, add_species, years, vars_long) {
   url_text <- paste0(
     "https://www.webapps.nwfsc.noaa.gov/data-catalog/api/v1/bottom-trawl/",
     data_table,
-    "?$data_format=json",
+    "?$data_format=parquet",
     "&fields=",
     glue::glue_collapse(vars_long, sep = ","),
     "&",

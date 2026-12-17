@@ -2,7 +2,7 @@
 % Please edit documentation in R/get_url.R
 \name{get_url}
 \alias{get_url}
-\title{Function to create url to pull data from the data warehouse}
+\title{Function to create URL to pull Parquet data from the data warehouse}
 \usage{
 get_url(data_table, project_long, add_species, years, vars_long)
 }
@@ -22,7 +22,7 @@ Vector can not contain -Inf or Inf.}
 \item{vars_long}{string of fields to pull from the data warehouse}
 }
 \description{
-Function to create url to pull data from the data warehouse
+Function to create URL to pull Parquet data from the data warehouse
 }
 \author{
 Chantel Wetzel
