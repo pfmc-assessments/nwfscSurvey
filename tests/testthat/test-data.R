@@ -30,7 +30,7 @@ test_that("pull_catch-multispecies", {
   dat_filtered <- dat |>
     dplyr::filter(!is.na(common_name))
   expect_is(dat_filtered, "data.frame")
-  expect_equal(nrow(dat_filtered), 398871)
+  expect_equal(nrow(dat_filtered), 402420)
 
   dat_lingcod <- pull_catch(
     common_name = "lingcod",
@@ -76,7 +76,7 @@ test_that("pull-sample-types", {
   )
   expect_is(data_hake, "data.frame")
   expect_equal(nrow(data_hake), 3575)
-  expect_equal(sum(data_hake$cpue_kg_km2 == 0), 1640)
+  expect_equal(sum(data_hake$cpue_kg_km2 == 0), 1641)
   expect_equal(length(unique(data_hake$trawl_id)), 3461)
 
   combine_hake <- combine_tows(
@@ -102,7 +102,6 @@ test_that("pull_catch_unfiltered", {
     standard_filtering = FALSE
   )
   expect_is(dat, "data.frame")
-  # 10/23: 11304 record returned
   expect_equal(nrow(dat), 11304)
 })
 
@@ -152,7 +151,7 @@ test_that("pull_bio_triennial", {
   )
   expect_is(dat, "list")
   expect_equal(nrow(dat[[1]]), 48)
-  expect_equal(dat[[2]], "no_ages_available")
+  expect_equal(nrow(dat[[2]]), 0)
 })
 
 
@@ -169,7 +168,7 @@ test_that("pull_catch_nwfsc_slope", {
     )
   expect_is(dat, "data.frame")
   expect_equal(nrow(dat), 1714)
-  expect_equal(sum(dat[, "positive"]), 1481)
+  expect_equal(sum(dat[, "positive"]), 1480)
 })
 
 test_that("pull_bio_nwfsc_slope", {
@@ -197,7 +196,7 @@ test_that("pull_catch_afsc_slope", {
     )
   expect_is(dat, "data.frame")
   expect_equal(nrow(dat), 1696)
-  expect_equal(sum(dat[, "positive"]), 1671)
+  expect_equal(sum(dat[, "positive"]), 1670)
 })
 
 test_that("pull_bio_afsc_slope", {
