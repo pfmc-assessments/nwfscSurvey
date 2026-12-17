@@ -1,8 +1,10 @@
-#' Get Parquet content from a URL
+#' Get json content from a URL
 #'
 #' @details
-#' This function retains its historical name for compatibility, but reads
-#' Parquet data returned by the URL as raw bytes and converts it to a data frame.
+#' Get information stored on the web in .json format using a URL. The content
+#' is first pulled from the web as text with UTF-8 encoding. Then the text
+#' is passed to [jsonlite::fromJSON()]. This workflow ensures that the URL
+#' is not mistaken for a file name rather than web content.
 #'
 #' @param url A string containing a valid URL to pull the data from the data
 #'  warehouse.
@@ -18,15 +20,13 @@ get_json <- function(url) {
     "nwfscSurvey R package; https://github.com/pfmc-assessments/nwfscSurvey"
   )
 
-  response <- httr::RETRY(
+  out <- httr::RETRY(
     "GET",
     url = url,
-    config = ua,
     times = 3
-  )
-  httr::stop_for_status(response)
+  ) |>
+    httr::content(as = "text", encoding = "UTF-8") |>
+    jsonlite::fromJSON()
 
-  arrow::read_parquet(
-    httr::content(response, as = "raw")
-  )
+  return(out)
 }

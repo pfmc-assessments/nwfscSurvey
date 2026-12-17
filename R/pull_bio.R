@@ -139,7 +139,7 @@ pull_bio <- function(
       "Pulling biological data for {species}."
     )
   }
-  bio_pull <- try(get_json(url = url_text))
+  bio_pull <- try(get_parquet(url = url_text))
   if (inherits(bio_pull, "try-error")) {
     cli::cli_alert_danger(
       "The data request failed. The data warehouse may be offline. Please use pull_bio_cache() to access data."
@@ -234,7 +234,7 @@ pull_bio <- function(
       years = years,
       vars_long = vars_long
     )
-    len_pull <- try(get_json(url = url_text))
+    len_pull <- try(get_parquet(url = url_text))
     len_pull_convert <- convert_colnames(
       x = len_pull
     )

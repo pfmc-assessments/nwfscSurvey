@@ -93,7 +93,7 @@ pull_haul <- function(
       "Pulling haul data. This can take up to ~ 30 seconds (or more)."
     )
   }
-  haul_data <- try(get_json(url = url_text))
+  haul_data <- try(get_parquet(url = url_text))
   if (inherits(haul_data, "try-error")) {
     cli::cli_alert_danger(
       "The data request failed. The data warehouse may be offline. Please use pull_haul_cache() to access data."
