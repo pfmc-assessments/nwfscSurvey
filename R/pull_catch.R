@@ -262,7 +262,8 @@ pull_catch <- function(
 
   if (standard_filtering) {
     bad_sample_types <- which(
-      !positive_tows_filtered[,
+      !positive_tows_filtered[
+        ,
         "partition_sample_types"
       ] %in%
         sample_types
