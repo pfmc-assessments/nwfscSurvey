@@ -74,6 +74,16 @@ pull_bio <- function(
 
   project_long <- check_survey(survey = survey)
 
+  survey_list <- c(
+    "triennial",
+    "afsc_slope",
+    "Triennial",
+    "AFSC.Slope",
+    "AFSC/RACE Triennial Groundfish Shelf Survey",
+    "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
+    "AFSC/RACE Slope Survey"
+  )
+
   if (length(years) == 1) {
     years <- c(years, years)
   }
@@ -147,17 +157,7 @@ pull_bio <- function(
     cli::cli_abort("")
   }
 
-  if (
-    !is.data.frame(bio_pull) &
-      !survey %in%
-        c(
-          "Triennial",
-          "AFSC.Slope",
-          "AFSC/RACE Triennial Groundfish Shelf Survey",
-          "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
-          "AFSC/RACE Slope Survey"
-        )
-  ) {
+  if (!is.data.frame(bio_pull) & !survey %in% survey_list) {
     cli::cli_abort(
       "No data returned by the warehouse for the filters given.
       Make sure the year range is correct (cannot include -Inf or Inf) for the
@@ -179,16 +179,7 @@ pull_bio <- function(
   # the AFSC.Slope and Triennial survey since lengths are checked later in the
   # length_fact data table.
   if (is.null(bio_pulls_convert)) {
-    if (
-      survey %in%
-        c(
-          "Triennial",
-          "AFSC.Slope",
-          "AFSC/RACE Triennial Groundfish Shelf Survey",
-          "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
-          "AFSC/RACE Slope Survey"
-        )
-    ) {
+    if (survey %in% survey_list) {
       data_text <- "age/otolith samples"
       bio_pull_filtered <- NULL
     }
@@ -212,21 +203,11 @@ pull_bio <- function(
       verbose = verbose
     )
     bio_pull_filtered$trawl_id <- as.character(bio_pull_filtered$trawl_id)
+    bio_pull_filtered$project <- gsub("/", "-", bio_pull_filtered$project)
+    bio <- as.data.frame(bio_pull_filtered)
   }
-  bio <- as.data.frame(bio_pull_filtered)
 
-  if (
-    survey %in%
-      c(
-        "triennial",
-        "afsc_slope",
-        "Triennial",
-        "AFSC.Slope",
-        "AFSC/RACE Triennial Groundfish Shelf Survey",
-        "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
-        "AFSC/RACE Slope Survey"
-      )
-  ) {
+  if (survey %in% survey_list) {
     url_text <- get_url(
       data_table = "triennial-specimen-lengths",
       project_long = project_long,
@@ -264,6 +245,7 @@ pull_bio <- function(
 
       len_pull_filtered$weight_kg <- NA
       len_pull_filtered$trawl_id <- as.character(len_pull_filtered$trawl_id)
+      len_pull_filtered$project <- gsub("/", "-", len_pull_filtered$project)
     }
 
     bio <- list()
@@ -273,7 +255,7 @@ pull_bio <- function(
       bio$length_data <- "no_lengths_available"
     }
     if (is.data.frame(bio_pull_filtered)) {
-      bio$age_data <- bio_pull_filtered
+      bio$age_data <- as.data.frame(bio_pull_filtered)
     } else {
       bio$age_data <- "no_ages_available"
     }
@@ -284,16 +266,7 @@ pull_bio <- function(
     }
   }
 
-  if (
-    survey %in%
-      c(
-        "Triennial",
-        "AFSC.Slope",
-        "AFSC/RACE Triennial Groundfish Shelf Survey",
-        "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
-        "AFSC/RACE Slope Survey"
-      )
-  ) {
+  if (survey %in% survey_list) {
     if (standard_filtering == TRUE & verbose == TRUE) {
       n_len <- ifelse(
         length(nrow(bio[["length_data"]])) > 0,

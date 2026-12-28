@@ -395,6 +395,7 @@ pull_catch <- function(
   # Fill in zeros where needed
   catch <- catch |>
     dplyr::mutate(
+      project = gsub("/", "-", project),
       cpue_kg_per_ha_der = dplyr::if_else(
         condition = is.na(cpue_kg_per_ha_der),
         true = 0,

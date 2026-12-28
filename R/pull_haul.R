@@ -110,12 +110,13 @@ pull_haul <- function(
     verbose = verbose
   )
 
-  #colnames(haul_data_filtered)[
-  #  colnames(haul_data_filtered) ==
-  #    "actual_station_design_dim$reason_station_invalid"
-  #] <- "reason_station_invalid"
   haul_data_filtered$trawl_id <- as.character(haul_data_filtered$trawl_id)
   haul_data_filtered <- as.data.frame(haul_data_filtered)
+  haul_data_filtered[["project"]] <- gsub(
+    "/",
+    "-",
+    haul_data_filtered[["project"]]
+  )
   save_rdata(
     x = haul_data_filtered,
     dir = dir,
