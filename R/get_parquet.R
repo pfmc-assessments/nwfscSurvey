@@ -7,7 +7,7 @@
 #' @param url A string containing a valid URL to pull the data from the data
 #'  warehouse.
 #'
-#' @author Kelli F. Johnson
+#' @author Chantel Wetzel (via copilot)
 #' @export
 #' @return A data frame.
 #' @seealso See all the `pull_*` functions for examples where this function is

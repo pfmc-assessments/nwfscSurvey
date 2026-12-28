@@ -2,7 +2,7 @@
 % Please edit documentation in R/get_json.R
 \name{get_json}
 \alias{get_json}
-\title{Get Parquet content from a URL}
+\title{Get json content from a URL}
 \usage{
 get_json(url)
 }
@@ -14,11 +14,13 @@ warehouse.}
 A data frame.
 }
 \description{
-Get Parquet content from a URL
+Get json content from a URL
 }
 \details{
-This function retains its historical name for compatibility, but reads
-Parquet data returned by the URL as raw bytes and converts it to a data frame.
+Get information stored on the web in .json format using a URL. The content
+is first pulled from the web as text with UTF-8 encoding. Then the text
+is passed to \code{\link[jsonlite:fromJSON]{jsonlite::fromJSON()}}. This workflow ensures that the URL
+is not mistaken for a file name rather than web content.
 }
 \seealso{
 See all the \verb{pull_*} functions for examples where this function is
