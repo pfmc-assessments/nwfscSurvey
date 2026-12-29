@@ -116,13 +116,13 @@ filter_pull <- function(
   project_name <- unique(data[["project"]])
   if (
     "age_years" %in%
-      colnames(data) #&
+      colnames(data) # &
     # only apply this to WCGBT data since the designation needs to be fixed
     # for earlier data
-    #project_name %in% c(
+    # project_name %in% c(
     #  "West Coast Groundfish Bottom Trawl Slope/Shelf Combination Survey",
     #  "West Coast Groundfish Bottom Trawl Slope-Shelf Combination Survey"
-    #)
+    # )
   ) {
     n_length <- sum(
       data[["specimen_size_sampling_strategy_name"]] == "opportunistic",
