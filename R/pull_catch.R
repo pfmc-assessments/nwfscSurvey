@@ -229,7 +229,7 @@ pull_catch <- function(
   }
 
   # Pull data from positive tows for selected species
-  positive_tows <- try(get_json(url = url_text), silent = TRUE)
+  positive_tows <- try(get_parquet(url = url_text), silent = TRUE)
   if (inherits(positive_tows, "try-error")) {
     cli::cli_alert_danger(
       "The data request failed. The data warehouse may be offline. Please use pull_catch_cache() to access data."
@@ -303,7 +303,7 @@ pull_catch <- function(
     years = years,
     vars_long = vars_long
   )
-  all_tows <- try(get_json(url = url_text))
+  all_tows <- try(get_parquet(url = url_text))
   all_tows_convert <- convert_colnames(
     x = all_tows
   )
@@ -396,6 +396,7 @@ pull_catch <- function(
   # Fill in zeros where needed
   catch <- catch |>
     dplyr::mutate(
+      project = gsub("/", "-", project),
       cpue_kg_per_ha_der = dplyr::if_else(
         condition = is.na(cpue_kg_per_ha_der),
         true = 0,
@@ -451,6 +452,7 @@ pull_catch <- function(
     }
   }
 
+  catch <- as.data.frame(catch)
   save_rdata(
     x = catch,
     dir = dir,

@@ -4,7 +4,14 @@
 \alias{get_url}
 \title{Function to create url to pull data from the data warehouse}
 \usage{
-get_url(data_table, project_long, add_species, years, vars_long)
+get_url(
+  data_table,
+  project_long,
+  add_species,
+  years,
+  vars_long,
+  data_format = "parquet"
+)
 }
 \arguments{
 \item{data_table}{table to pull from the data warehouse, options =
@@ -20,6 +27,8 @@ range of years to pull data for (e.g., c(2003, 2024)).
 Vector can not contain -Inf or Inf.}
 
 \item{vars_long}{string of fields to pull from the data warehouse}
+
+\item{data_format}{Options are either "parquet" or "json"}
 }
 \description{
 Function to create url to pull data from the data warehouse
