@@ -5,7 +5,14 @@ Function to create url to pull data from the data warehouse
 ## Usage
 
 ``` r
-get_url(data_table, project_long, add_species, years, vars_long)
+get_url(
+  data_table,
+  project_long,
+  add_species,
+  years,
+  vars_long,
+  data_format = "parquet"
+)
 ```
 
 ## Arguments
@@ -32,6 +39,10 @@ get_url(data_table, project_long, add_species, years, vars_long)
 - vars_long:
 
   string of fields to pull from the data warehouse
+
+- data_format:
+
+  Options are either "parquet" or "json"
 
 ## Author
 

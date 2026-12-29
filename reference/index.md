@@ -122,6 +122,8 @@
 
 - [`get_json()`](get_json.md) : Get json content from a URL
 
+- [`get_parquet()`](get_parquet.md) : Get Parquet content from a URL
+
 - [`get_raw_caal()`](get_raw_caal.md) : Calculate unexpanded/raw length
   or marginal age compositions
 
