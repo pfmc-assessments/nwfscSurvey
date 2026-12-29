@@ -177,7 +177,7 @@ pull_bio <- function(
 
   # This check is needed to proceed on for species where there were no age from
   # the AFSC.Slope and Triennial survey since lengths are checked later in the
-  # length_fact data table.
+  # triennial specimen data table.
   if (is.null(bio_pulls_convert)) {
     if (survey %in% survey_list) {
       data_text <- "age/otolith samples"
@@ -195,6 +195,11 @@ pull_bio <- function(
       cli::cli_alert_info(
         "There were {nrow(bio_pulls_convert)} {data_text} pulled."
       )
+    }
+    if (survey %in% survey_list) {
+      bio_pulls_convert$specimen_age_sampling_strategy_name <- NA
+      bio_pulls_convert$specimen_size_sampling_strategy_name <- NA
+      bio_pulls_convert$specimen_weight_sampling_strategy_name <- NA
     }
     bio_pull_filtered <- filter_pull(
       data = bio_pulls_convert,
@@ -270,12 +275,12 @@ pull_bio <- function(
     if (standard_filtering == TRUE & verbose == TRUE) {
       n_len <- ifelse(
         length(nrow(bio[["length_data"]])) > 0,
-        nrow(bio[["length_data"]]),
+        sum(!is.na(bio[["length_data"]]$length_cm)),
         0
       )
       n_age <- ifelse(
         length(nrow(bio[["age_data"]])) > 0,
-        nrow(bio[["age_data"]]),
+        sum(!is.na(bio[["age_data"]]$age_years)),
         0
       )
       cli::cli_alert_info(
