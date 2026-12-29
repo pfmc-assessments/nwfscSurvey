@@ -182,6 +182,7 @@ get_raw_comps <- function(
   # Create the comps
   Results <- out <- NULL
   for (y in sort(unique(data[["year"]]))) {
+    print(y)
     # Identify relevant rows
     Which <- which(data[, "year"] == y & data[, "sex"] %in% c("F", "M"))
     # Skip this year unless there are rows
@@ -189,8 +190,10 @@ get_raw_comps <- function(
       Row <- c(y, length(Which))
       # Loop across F then M
       for (s in c("F", "M")) {
+        print(s)
         # Loop across length bins
         for (l in comp_bins) {
+          print(l)
           # Subset to relevant rows
           if (l == min(bins)) {
             Which2 <- Which[which(

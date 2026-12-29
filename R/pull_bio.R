@@ -74,6 +74,16 @@ pull_bio <- function(
 
   project_long <- check_survey(survey = survey)
 
+  survey_list <- c(
+    "triennial",
+    "afsc_slope",
+    "Triennial",
+    "AFSC.Slope",
+    "AFSC/RACE Triennial Groundfish Shelf Survey",
+    "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
+    "AFSC/RACE Slope Survey"
+  )
+
   if (length(years) == 1) {
     years <- c(years, years)
   }
@@ -139,7 +149,7 @@ pull_bio <- function(
       "Pulling biological data for {species}."
     )
   }
-  bio_pull <- try(get_json(url = url_text))
+  bio_pull <- try(get_parquet(url = url_text))
   if (inherits(bio_pull, "try-error")) {
     cli::cli_alert_danger(
       "The data request failed. The data warehouse may be offline. Please use pull_bio_cache() to access data."
@@ -147,17 +157,7 @@ pull_bio <- function(
     cli::cli_abort("")
   }
 
-  if (
-    !is.data.frame(bio_pull) &
-      !survey %in%
-        c(
-          "Triennial",
-          "AFSC.Slope",
-          "AFSC/RACE Triennial Groundfish Shelf Survey",
-          "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
-          "AFSC/RACE Slope Survey"
-        )
-  ) {
+  if (!is.data.frame(bio_pull) & !survey %in% survey_list) {
     cli::cli_abort(
       "No data returned by the warehouse for the filters given.
       Make sure the year range is correct (cannot include -Inf or Inf) for the
@@ -177,18 +177,9 @@ pull_bio <- function(
 
   # This check is needed to proceed on for species where there were no age from
   # the AFSC.Slope and Triennial survey since lengths are checked later in the
-  # length_fact data table.
+  # triennial specimen data table.
   if (is.null(bio_pulls_convert)) {
-    if (
-      survey %in%
-        c(
-          "Triennial",
-          "AFSC.Slope",
-          "AFSC/RACE Triennial Groundfish Shelf Survey",
-          "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
-          "AFSC/RACE Slope Survey"
-        )
-    ) {
+    if (survey %in% survey_list) {
       data_text <- "age/otolith samples"
       bio_pull_filtered <- NULL
     }
@@ -205,6 +196,11 @@ pull_bio <- function(
         "There were {nrow(bio_pulls_convert)} {data_text} pulled."
       )
     }
+    if (survey %in% survey_list) {
+      bio_pulls_convert$specimen_age_sampling_strategy_name <- NA
+      bio_pulls_convert$specimen_size_sampling_strategy_name <- NA
+      bio_pulls_convert$specimen_weight_sampling_strategy_name <- NA
+    }
     bio_pull_filtered <- filter_pull(
       data = bio_pulls_convert,
       data_type = data_text,
@@ -212,21 +208,11 @@ pull_bio <- function(
       verbose = verbose
     )
     bio_pull_filtered$trawl_id <- as.character(bio_pull_filtered$trawl_id)
+    bio_pull_filtered$project <- gsub("/", "-", bio_pull_filtered$project)
+    bio <- as.data.frame(bio_pull_filtered)
   }
-  bio <- bio_pull_filtered
 
-  if (
-    survey %in%
-      c(
-        "triennial",
-        "afsc_slope",
-        "Triennial",
-        "AFSC.Slope",
-        "AFSC/RACE Triennial Groundfish Shelf Survey",
-        "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
-        "AFSC/RACE Slope Survey"
-      )
-  ) {
+  if (survey %in% survey_list) {
     url_text <- get_url(
       data_table = "triennial-specimen-lengths",
       project_long = project_long,
@@ -234,10 +220,11 @@ pull_bio <- function(
       years = years,
       vars_long = vars_long
     )
-    len_pull <- try(get_json(url = url_text))
+    len_pull <- try(get_parquet(url = url_text))
     len_pull_convert <- convert_colnames(
       x = len_pull
     )
+    len_pull_convert <- as.data.frame(len_pull_convert)
     if (is.null(dim(len_pull_convert))) {
       cli::cli_abort(
         "len_pull: No data returned by the warehouse for the filters given.
@@ -263,16 +250,17 @@ pull_bio <- function(
 
       len_pull_filtered$weight_kg <- NA
       len_pull_filtered$trawl_id <- as.character(len_pull_filtered$trawl_id)
+      len_pull_filtered$project <- gsub("/", "-", len_pull_filtered$project)
     }
 
     bio <- list()
-    if (is.data.frame(len_pull_filtered)) {
+    if (nrow(len_pull_filtered) > 0) {
       bio$length_data <- len_pull_filtered
     } else {
       bio$length_data <- "no_lengths_available"
     }
-    if (is.data.frame(bio_pull_filtered)) {
-      bio$age_data <- bio_pull_filtered
+    if (nrow(bio_pull_filtered) > 0) {
+      bio$age_data <- as.data.frame(bio_pull_filtered)
     } else {
       bio$age_data <- "no_ages_available"
     }
@@ -283,25 +271,16 @@ pull_bio <- function(
     }
   }
 
-  if (
-    survey %in%
-      c(
-        "Triennial",
-        "AFSC.Slope",
-        "AFSC/RACE Triennial Groundfish Shelf Survey",
-        "AFSC/RACE Triennial Groundfish Shelf Survey (by NWFSC)",
-        "AFSC/RACE Slope Survey"
-      )
-  ) {
+  if (survey %in% survey_list) {
     if (standard_filtering == TRUE & verbose == TRUE) {
       n_len <- ifelse(
         length(nrow(bio[["length_data"]])) > 0,
-        nrow(bio[["length_data"]]),
+        sum(!is.na(bio[["length_data"]]$length_cm)),
         0
       )
       n_age <- ifelse(
         length(nrow(bio[["age_data"]])) > 0,
-        nrow(bio[["age_data"]]),
+        sum(!is.na(bio[["age_data"]]$age_years)),
         0
       )
       cli::cli_alert_info(
