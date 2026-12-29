@@ -47,7 +47,6 @@ ls("package:nwfscSurvey")
 
 ```{r, echo=FALSE}
 get_survey_names_long()
-
 ```
 
 There are a number of trawl survey data sets available. Data from each survey can be accessed using the original API name (old_name), the new API name (new_names), or via other lower case strings (alt_names).

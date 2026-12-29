@@ -1,4 +1,4 @@
-#test_that("pull_catch_cache", {
+# test_that("pull_catch_cache", {
 #  skip_on_cran()
 #  data <- pull_catch_cache(
 #    common_name = "petrale sole",
@@ -12,9 +12,9 @@
 #    years = c(2008, 2016)
 #  )
 #  expect_equal(nrow(data), nrow(api_data))
-#})
+# })
 
-#test_that("pull_bio_cache", {
+# test_that("pull_bio_cache", {
 #  skip_on_cran()
 #
 #  data <- pull_bio_cache(
@@ -31,9 +31,9 @@
 #  ) |>
 #    dplyr::filter(!is.na(length_cm))
 #  expect_equal(nrow(data), nrow(api_data))
-#})
+# })
 
-#test_that("pull_haul_cache", {
+# test_that("pull_haul_cache", {
 #  skip_on_cran()
 #  data <- pull_haul_cache(
 #    years = c(2008, 2016)
@@ -45,9 +45,9 @@
 #    years = c(2008, 2016)
 #  )
 #  expect_equal(nrow(data), nrow(api_data))
-#})
+# })
 
-#test_that("pull_catch_cache_triennial", {
+# test_that("pull_catch_cache_triennial", {
 #  skip_on_cran()
 #  data <- pull_catch_cache(
 #    survey = "Triennial",
@@ -63,9 +63,9 @@
 #    years = c(1980, 2004)
 #  )
 #  expect_equal(nrow(data), nrow(api_data))
-#})
+# })
 
-#test_that("pull_bio_cache_triennial", {
+# test_that("pull_bio_cache_triennial", {
 #  skip_on_cran()
 #
 #  data <- pull_bio_cache(
@@ -84,9 +84,9 @@
 #  )
 #  expect_equal(nrow(data[[1]]), nrow(api_data[[1]]))
 #  expect_equal(nrow(data[[2]]), nrow(api_data[[2]]))
-#})
+# })
 
-#test_that("pull_haul_cache_triennial", {
+# test_that("pull_haul_cache_triennial", {
 #  skip_on_cran()
 #  data <- pull_haul_cache(
 #    survey = "Triennial",
@@ -100,7 +100,7 @@
 #    years = c(1980, 2004)
 #  )
 #  expect_equal(nrow(data), nrow(api_data))
-#})
+# })
 
 test_that("pull_hkl_cache_bocaccio", {
   skip_on_cran()
