@@ -153,7 +153,11 @@ format_species_project_suffix <- function(data) {
       return("")
     }
 
-    gsub(" ", "_", tolower(value))
+    value |>
+      tolower() |>
+      gsub(" ", "_") |>
+      gsub("/", "-")
+    
   }, character(1))
 
   filename_values <- filename_values[nzchar(filename_values)]
