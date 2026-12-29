@@ -254,12 +254,12 @@ pull_bio <- function(
     }
 
     bio <- list()
-    if (is.data.frame(len_pull_filtered)) {
+    if (nrow(len_pull_filtered) > 0) {
       bio$length_data <- len_pull_filtered
     } else {
       bio$length_data <- "no_lengths_available"
     }
-    if (is.data.frame(bio_pull_filtered)) {
+    if (nrow(bio_pull_filtered) > 0) {
       bio$age_data <- as.data.frame(bio_pull_filtered)
     } else {
       bio$age_data <- "no_ages_available"
