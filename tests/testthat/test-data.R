@@ -151,7 +151,7 @@ test_that("pull_bio_triennial", {
   )
   expect_is(dat, "list")
   expect_equal(nrow(dat[[1]]), 48)
-  expect_equal(nrow(dat[[2]]), 0)
+  expect_equal(dat[[2]], "no_ages_available")
 })
 
 
